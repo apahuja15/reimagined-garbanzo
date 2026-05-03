@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <link rel="stylesheet" href="styles.css">
+    <title>Largest Number</title>
+    <script>
+        function findLargest() {
+            let a = parseInt(document.getElementById("a").value);
+            let b = parseInt(document.getElementById("b").value);
+            let c = parseInt(document.getElementById("c").value);
+
+            let largest = Math.max(a, b, c);
+            document.getElementById("result").innerHTML = "Largest number is: " + largest;
+        }
+    </script>
+</head>
+<body class="largest">
+
+Enter three numbers:<br>
+<input type="text" id="a"> 
+<input type="text" id="b"> 
+<input type="text" id="c">
+<button onclick="findLargest()">Find Largest</button>
+<div id="result"></div>
+
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Registration Form</title>
+    <style>
+        body {
+            font-family: Poppins, Arial, sans-serif;
+            background: linear-gradient(to right, #fdfbfb, #ebedee);
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+            max-width: 500px;
+            margin: auto;
+        }
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+        input, select {
+            width: 95%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+        input[type="submit"], input[type="reset"] {
+            width: auto;
+            background: #455a64;
+            color: white;
+            border: none;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        input[type="submit"]:hover, input[type="reset"]:hover {
+            background: #263238;
+        }
+    </style>
+    <script>
+        function validateForm() {
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let dob = document.getElementById("dob").value;
+
+            // Name validation: alphabets only
+            let nameRegex = /^[A-Za-z ]+$/;
+            if (!nameRegex.test(name)) {
+                alert("Name must contain only alphabets.");
+                return false;
+            }
+
+            // Roll number validation: 7-digit numeric
+            let rollRegex = /^[0-9]{7}$/;
+            if (!rollRegex.test(roll)) {
+                alert("Roll number must be a 7-digit numeric value.");
+                return false;
+            }
+
+            // DOB validation: non-empty
+            if (dob === "") {
+                alert("Please enter your Date of Birth.");
+                return false;
+            }
+
+            alert("Form submitted successfully!");
+            return true;
+        }
+    </script>
+</head>
+<body>
+    <h1 style="text-align:center;">Student Registration Form</h1>
+    <form onsubmit="return validateForm()">
+        <label>Name:</label>
+        <input type="text" id="name" name="name">
+
+        <label>Roll No:</label>
+        <input type="text" id="roll" name="roll">
+
+        <label>Date of Birth:</label>
+        <input type="date" id="dob" name="dob">
+
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male"> Male
+        <input type="radio" name="gender" value="Female"> Female
+        <input type="radio" name="gender" value="Other"> Other
+
+        <label>Courses:</label>
+        <input type="checkbox" name="course" value="HTML"> HTML
+        <input type="checkbox" name="course" value="CSS"> CSS
+        <input type="checkbox" name="course" value="JS"> JavaScript
+
+        <label>Department:</label>
+        <select name="dept">
+            <option value="CSE">CSE</option>
+            <option value="IT">IT</option>
+            <option value="ECE">ECE</option>
+        </select>
+
+        <br>
+        <input type="reset" value="Reset">
+        <input type="submit" value="Submit">
+    </form>
+</body>
+</html>

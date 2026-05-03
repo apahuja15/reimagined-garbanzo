@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sum and Average</title>
+    <script>
+        function calculateSumAvg() {
+            let numbers = [];
+            let num;
+            do {
+                num = parseInt(prompt("Enter a positive number (0 to stop):"));
+                if (num > 0) {
+                    numbers.push(num);
+                }
+            } while (num !== 0);
+
+            let sum = numbers.reduce((a, b) => a + b, 0);
+            let avg = (numbers.length > 0) ? sum / numbers.length : 0;
+
+            document.getElementById("result").innerHTML =
+                "Sum: " + sum + "<br>Average: " + avg;
+        }
+    </script>
+</head>
+<body>
+    <h2>Sum and Average Calculator</h2>
+    <button onclick="calculateSumAvg()">Enter Numbers</button>
+    <div id="result"></div>
+</body>
+</html>
